@@ -79,3 +79,6 @@ export const serviceImage: Record<string, { src: typeof sound; alt: string }> = 
   'stage-hire-durban': { src: staging, alt: 'Low black event stage with podium, white flowers and blue drapes' },
   'event-lighting-hire-durban': { src: lighting, alt: 'Fan of white and blue moving-head light beams over cocktail tables' },
 };
+
+// Real photos by name, for page sections
+export const real = { beams: realBeams, stage: realStage, gala: realGala, runway: realRunway, drums: realDrums, mics: realMics };

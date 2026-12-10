@@ -1,67 +1,121 @@
 ---
+// AV, Staging and Lighting pages: same layout as the Sound page (sound-hire-durban.astro).
+// Content lives in src/data/servicePages.ts
 import { u } from '../../utils/url';
-// Template for AV, Staging and Lighting pages. (Sound has its own richer page: sound-hire-durban.astro)
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
-import { services } from '../../data/site';
-import { img, serviceImage, heroSlides } from '../../data/images';
-
-const meta: Record<string, { title: string; description: string; h1: string; lead: string; extra: typeof img.sound; extraAlt: string }> = {
-  'projector-screen-hire-durban': {
-    title: 'Projector & Screen Hire Durban | Think Audio Visual',
-    description: 'Data projectors, fastfold and daylight screens, laptops and video recording for conferences and events in Durban & KZN. Professional setup. Get a quote.',
-    h1: 'Projector & Screen Hire in Durban',
-    lead: 'Crisp, bright presentations for conferences, AGMs, launches and award evenings.',
-    extra: img.conferences, extraAlt: 'Conference hall with three large screens and a speaker at a lectern',
-  },
-  'stage-hire-durban': {
-    title: 'Stage & Podium Hire Durban | Think Audio Visual',
-    description: 'Performance, fashion-show and main-table stages plus podiums for events across Durban & KZN. Safe, professional setup. Request a quote.',
-    h1: 'Stage & Podium Hire in Durban',
-    lead: 'Solid, safe staging that lifts your speakers, performers and main table into the spotlight.',
-    extra: img.weddings, extraAlt: 'Wedding reception with a raised stage area and draped walls',
-  },
-  'event-lighting-hire-durban': {
-    title: 'Event Lighting & Uplighting Hire Durban | Think Audio Visual',
-    description: 'Stage lights, moving heads, uplighting, décor and disco lights to transform your venue in Durban & KZN. See our work and get a quote.',
-    h1: 'Event Lighting Hire in Durban',
-    lead: 'Moving heads, washes and uplighting that turn any hall into a venue.',
-    extra: img.live, extraAlt: 'Concert stage with violet and white lighting over a drum kit',
-  },
-};
+import { services, site, whatsappHref } from '../../data/site';
+import { serviceImage, heroSlides } from '../../data/images';
+import { servicePages } from '../../data/servicePages';
 
 export function getStaticPaths() {
   return services.filter((s) => s.slug !== 'sound-hire-durban').map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
 
 const { service } = Astro.props;
-const m = meta[service.slug];
-const hero = serviceImage[service.slug];
+const p = servicePages[service.slug];
+const pair = { 'projector-screen-hire-durban': 'sound-hire-durban', 'stage-hire-durban': 'event-lighting-hire-durban', 'event-lighting-hire-durban': 'stage-hire-durban' }[service.slug]!;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: p.serviceType,
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: site.areas,
+};
 ---
 <BaseLayout
-  title={m.title}
-  description={m.description}
+  title={p.title}
+  description={p.description}
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: service.title, href: `/services/${service.slug}/` }]}
-  schema={[{ '@context': 'https://schema.org', '@type': 'Service', serviceType: service.title, provider: { '@id': 'https://thinkaudiovisual.co.za/#business' }, areaServed: ['Durban', 'KwaZulu-Natal'] }]}
+  schema={[faqSchema, serviceSchema]}
 >
-  <PageHero eyebrow={`${service.spec} · Durban`} title={m.h1} lead={m.lead} slides={heroSlides[service.slug] ?? [hero]} />
+  <PageHero eyebrow={`${service.spec} · Durban`} title={p.h1} lead={p.lead} slides={heroSlides[service.slug] ?? [serviceImage[service.slug]]}>
+    <a slot="secondary" href={whatsappHref} target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp us</a>
+  </PageHero>
 
+  <!-- Equipment -->
   <section class="section">
     <div class="container-stage grid gap-12 lg:grid-cols-2 items-start">
       <div class="reveal">
         <p class="spec mb-3">What's included</p>
-        <h2 class="h2">{service.title}</h2>
-        <p class="lead mt-6">{service.blurb}</p>
+        <h2 class="h2">{p.includedHeading}</h2>
+        <p class="lead mt-6">{p.includedLead}</p>
         <ul class="mt-8 border-t border-cable">
           {service.items.map((i) => (
             <li class="flex justify-between gap-4 py-3 border-b border-cable"><span>{i}</span><span class="spec">For hire</span></li>
           ))}
         </ul>
-        <p class="mt-8 text-haze">Need sound as well? Most clients combine this with our <a class="link-arrow" href={u('/services/sound-hire-durban/')}>sound hire</a></p>
+        <p class="mt-6"><a class="link-arrow text-sm" href={u(`/services/${pair}/`)}>{p.footnote}</a></p>
       </div>
-      <Image src={m.extra} alt={m.extraAlt} widths={[640, 960, 1400]} sizes="(min-width:1024px) 50vw, 100vw" class="w-full h-auto border border-cable reveal" />
+      <Image src={p.side.src} alt={p.side.alt} widths={[640, 960, 1400]} sizes="(min-width:1024px) 50vw, 100vw" class="w-full h-auto border border-cable reveal" />
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="section bg-case border-y border-cable">
+    <div class="container-stage">
+      <p class="spec mb-3">Popular setups</p>
+      <h2 class="h2 mb-10">{p.packagesHeading}</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {p.packages.map((k) => (
+          <div class="border border-cable bg-stage p-8 reveal">
+            <p class="spec !text-signal-ink">{k.spec}</p>
+            <h3 class="h3 text-ink mt-2">{k.name}</h3>
+            <ul class="mt-6 space-y-2 text-sm text-haze">
+              {k.items.map((i) => <li>— {i}</li>)}
+            </ul>
+            <a href={u('/contact/')} class="link-arrow inline-block mt-6 text-sm">Request this setup</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section">
+    <div class="container-stage">
+      <p class="spec mb-3">How it works</p>
+      <h2 class="h2 mb-10">{p.stepsHeading}</h2>
+      <ol class="grid gap-px bg-cable border border-cable sm:grid-cols-2 lg:grid-cols-5">
+        {p.steps.map((s, i) => (
+          <li class="bg-stage p-6"><p class="font-display text-5xl text-signal-ink">0{i + 1}</p><p class="h3 text-ink mt-2">{s}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Image band -->
+  <section class="relative h-[60vh] overflow-hidden">
+    <Image src={p.band.src} alt={p.band.alt} widths={[1280, 1920, 2400]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 overlay-stage"></div>
+    <div class="container-stage relative h-full flex items-end pb-12">
+      <p class="display max-w-[18ch]">{p.band.line}</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container-stage max-w-3xl">
+      <p class="spec mb-3">FAQ</p>
+      <h2 class="h2 mb-8">{p.faqHeading}</h2>
+      <div class="border-t border-cable">
+        {p.faqs.map((f) => (
+          <details class="group border-b border-cable py-5">
+            <summary class="flex cursor-pointer list-none justify-between gap-6 h3 text-ink">
+              {f.q}<span class="text-signal-ink transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-haze">{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
