@@ -52,8 +52,6 @@ html { transition: background-color .4s ease, color .4s ease; --page-bg: var(--c
 /* Smooth fade from hero imagery into the page background (no hard bottom edge) */
 .hero-fade { position: absolute; inset-inline: 0; bottom: -1px; height: min(38vh, 320px); pointer-events: none;
   background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--page-bg) 55%, transparent) 55%, var(--page-bg) 100%); }
-.map-embed { filter: grayscale(.7); }
-html[data-theme='dark'] .map-embed { filter: grayscale(1) invert(.9) hue-rotate(180deg); }
 .hero-fade-top { position: absolute; inset-inline: 0; top: 0; height: 160px; pointer-events: none;
   background: linear-gradient(0deg, transparent, rgba(11,12,14,.55)); }
 

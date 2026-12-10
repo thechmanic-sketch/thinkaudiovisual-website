@@ -9,11 +9,10 @@ import { heroSlides } from '../data/images';
 // then put it in web/.env as PUBLIC_WEB3FORMS_KEY=xxxx
 const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const eventTypes = ['Conference / meeting', 'Wedding', 'Party / celebration', 'Church / worship', 'Live music / concert', 'Fashion show', 'Other'];
-const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.suburb}, ${site.address.city} ${site.address.postalCode}`);
 ---
 <BaseLayout
   title="Get a Quote | Sound Hire Durban | Think Audio Visual"
-  description={`Call ${site.phone.display}, WhatsApp us, or send your event details for a fast quote on sound, AV, staging and lighting hire. Based in Bonela, Durban.`}
+  description={`Call ${site.phone.display}, WhatsApp us, or send your event details for a fast quote on sound, AV, staging and lighting hire. Serving Durban, KZN and beyond.`}
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/' }]}
 >
   <PageHero eyebrow="Get a quote" title="Tell us about your event" lead="We'll reply within 24 hours with a recommendation and a quote." slides={heroSlides.contact} cta={false} />
@@ -37,7 +36,7 @@ const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.subu
             </select>
           </label>
           <label class="grid gap-2 text-sm font-medium">Event date<input class="input" name="event_date" type="date" required /></label>
-          <label class="grid gap-2 text-sm font-medium">Venue / area<input class="input" name="venue" placeholder="e.g. Umhlanga" /></label>
+          <label class="grid gap-2 text-sm font-medium">Venue / area<input class="input" name="venue" placeholder="e.g. Ballito" /></label>
           <label class="grid gap-2 text-sm font-medium">Guest count<input class="input" name="guests" type="number" min="1" /></label>
 
           <fieldset class="sm:col-span-2">
@@ -65,24 +64,14 @@ const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.subu
 
       <aside class="space-y-8">
         <div class="border border-cable bg-case p-8">
-          <p class="spec mb-4">Contact</p>
+          <p class="spec mb-4">Call us</p>
           <address class="not-italic space-y-3">
             <p class="font-medium text-ink">{site.name}</p>
-            <p>{site.address.street}<br />{site.address.suburb}, {site.address.city}, {site.address.postalCode}</p>
             <p>Cell: <a class="hover:text-ink" href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
             <p>Tel: <a class="hover:text-ink" href={`tel:${site.landline.tel}`}>{site.landline.display}</a></p>
-            <p><a class="hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a></p>
-            <p class="spec pt-2">{site.hours}</p>
           </address>
           <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-primary w-full mt-6">WhatsApp us</a>
         </div>
-        <iframe
-          title="Map to Think Audio Visual, Bonela, Durban"
-          class="w-full aspect-square border border-cable map-embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-        ></iframe>
       </aside>
     </div>
   </section>

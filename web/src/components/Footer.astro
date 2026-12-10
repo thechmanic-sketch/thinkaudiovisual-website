@@ -27,10 +27,8 @@ const year = new Date().getFullYear();
     <address class="not-italic text-sm space-y-2">
       <p class="spec mb-4">Contact</p>
       <p class="font-medium text-ink">{site.name}</p>
-      <p>{site.address.street}, {site.address.suburb}<br />{site.address.city}, {site.address.postalCode}</p>
       <p>Cell: <a class="hover:text-ink" href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
       <p>Tel: <a class="hover:text-ink" href={`tel:${site.landline.tel}`}>{site.landline.display}</a></p>
-      <p><a class="hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a></p>
     </address>
   </div>
   <div class="border-t border-cable">

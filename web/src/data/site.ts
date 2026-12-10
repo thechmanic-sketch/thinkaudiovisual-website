@@ -5,16 +5,12 @@ export const site = {
   tagline: 'Reliable at all times',
   url: 'https://thinkaudiovisual.co.za',
   director: 'Mr T. Masango',
+  // Service-area business: no street address is shown anywhere (client request). City/region only.
   address: {
-    street: '78 Carnforth Avenue',
-    suburb: 'Bonela',
     city: 'Durban',
-    postalCode: '4091',
     region: 'KwaZulu-Natal',
     country: 'ZA',
   },
-  // TODO(owner): confirm coordinates for the map + schema
-  geo: { lat: -29.8516, lng: 30.9682 },
   phone: { display: '+27 83 418 0085', tel: '+27834180085' },
   landline: { display: '+27 31 811 1311', tel: '+27318111311' },
   email: 'admin@thinkaudiovisual.co.za',
@@ -23,7 +19,7 @@ export const site = {
   whatsappMessage: "Hi Think AV, I'd like a quote for an event on ",
   // TODO(owner): confirm hours
   hours: 'Mon–Fri 08:00–17:00 · Events 7 days',
-  areas: ['Durban CBD', 'Umhlanga', 'Ballito', 'Westville', 'Pinetown', 'Chatsworth', 'Umlazi', 'Pietermaritzburg', 'South Coast'],
+  areas: ['Durban', 'Ballito', 'Pietermaritzburg', 'Port Shepstone', 'Ladysmith', 'Richards Bay', 'Newcastle', 'Eastern Cape', 'Gauteng'],
   // TODO(owner): replace each '' with the real profile URL. Icons with an empty href are shown but
   // link to the contact page until filled in (so there are no dead links); remove any you don't use.
   social: [
