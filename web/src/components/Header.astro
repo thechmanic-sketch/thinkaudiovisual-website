@@ -8,37 +8,41 @@ import { nav, site, services, whatsappHref } from '../data/site';
 const path = Astro.url.pathname;
 // Highlight only the most specific matching nav item
 const active = nav.filter((n) => path.startsWith(u(n.href))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
-// Top-level menu: each service gets its own dropdown, then the rest of the pages
-const pages = nav.filter((n) => !n.href.startsWith('/services/'));
+// Menu: Sound (with the other services in its dropdown), Services, Our Work, About, Contact
 const svcHref = (slug: string) => `/services/${slug}/`;
-const isSvcActive = (slug: string) => path.startsWith(u(svcHref(slug)));
+const sound = nav[0];
+const rest = nav.slice(1);
+const subs = services.filter((s) => s.slug !== 'sound-hire-durban');
+// Sound is highlighted on the Sound page and on every page in its dropdown
+const soundActive = services.some((s) => path.startsWith(u(svcHref(s.slug))));
+const isActive = (href: string) => (href === '/services/' ? path === u('/services/') : href === active && !soundActive);
 ---
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300" data-solid="false">
   <div class="container-stage flex h-16 md:h-[72px] items-center justify-between gap-6">
     <a href={u('/')} class="shrink-0" aria-label="Think Audio Visual home"><Logo /></a>
 
     <nav class="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap" aria-label="Main">
-      <ul class="flex items-center gap-5 xl:gap-7">
-        {services.map((s, i) => (
-          <li class="dd">
-            <div class="flex items-center">
-              <a href={u(svcHref(s.slug))} class:list={['text-sm font-medium py-2 border-b-2 transition-colors', isSvcActive(s.slug) ? 'border-signal text-ink' : 'border-transparent text-platinum hover:text-ink']}>{s.short}</a>
-              <button class="dd-btn" aria-expanded="false" aria-controls={`dd-${i}`} aria-label={`Show ${s.short} options`}>
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-              </button>
-            </div>
-            <div id={`dd-${i}`} class="dd-panel force-dark">
-              <p class="spec !text-signal mb-2">{s.spec}</p>
-              <p class="dd-title">{s.title}</p>
-              <ul class="dd-list">
-                {s.items.map((it) => <li><a href={u(svcHref(s.slug))}>{it}</a></li>)}
-              </ul>
-              <a href={u(svcHref(s.slug))} class="dd-more">View {s.short.toLowerCase()} hire <span aria-hidden="true">→</span></a>
-            </div>
-          </li>
-        ))}
-        {pages.map((item) => (
-          <li><a href={u(item.href)} class:list={['text-sm font-medium py-2 border-b-2 transition-colors', item.href === active ? 'border-signal text-ink' : 'border-transparent text-platinum hover:text-ink']}>{item.label}</a></li>
+      <ul class="flex items-center gap-6 xl:gap-8">
+        <li class="dd">
+          <div class="flex items-center">
+            <a href={u(sound.href)} class:list={['text-sm font-medium py-2 border-b-2 transition-colors', soundActive ? 'border-signal text-ink' : 'border-transparent text-platinum hover:text-ink']}>Sound</a>
+            <button class="dd-btn" aria-expanded="false" aria-controls="dd-sound" aria-label="Show more services">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+          <div id="dd-sound" class="dd-panel force-dark">
+            <ul class="dd-svc">
+              {subs.map((s) => (
+                <li><a href={u(svcHref(s.slug))} class:list={[path.startsWith(u(svcHref(s.slug))) && 'is-active']}>
+                  <span class="spec !text-signal">{s.spec}</span>
+                  <span class="dd-svc-title">{s.title}</span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        {rest.map((item) => (
+          <li><a href={u(item.href)} class:list={['text-sm font-medium py-2 border-b-2 transition-colors', isActive(item.href) ? 'border-signal text-ink' : 'border-transparent text-platinum hover:text-ink']}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -66,31 +70,28 @@ const isSvcActive = (slug: string) => path.startsWith(u(svcHref(slug)));
     <nav aria-label="Mobile">
       <ol class="mm-links">
         <li style="--i:0"><a href={u('/')} class:list={[path === u('/') && 'is-active']}><span class="mm-num">00</span>Home</a></li>
-        {services.map((s, i) => (
-          <li style={`--i:${i + 1}`} class="mm-acc">
-            <div class="mm-row">
-              <a href={u(svcHref(s.slug))} class:list={[isSvcActive(s.slug) && 'is-active']}><span class="mm-num">{String(i + 1).padStart(2, '0')}</span>{s.short}</a>
-              <button class="mm-toggle" aria-expanded="false" aria-controls={`mm-sub-${i}`} aria-label={`Show ${s.short} options`}>
-                <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-              </button>
-            </div>
-            <div id={`mm-sub-${i}`} class="mm-drop"><div>
-              <ul>
-                {s.items.map((it) => <li><a href={u(svcHref(s.slug))}>{it}</a></li>)}
-              </ul>
-              <a href={u(svcHref(s.slug))} class="mm-more">View {s.short.toLowerCase()} hire →</a>
-            </div></div>
-          </li>
-        ))}
-        {pages.map((item, i) => (
-          <li style={`--i:${services.length + i + 1}`}>
-            <a href={u(item.href)} class:list={[item.href === active && 'is-active']}><span class="mm-num">{String(services.length + i + 1).padStart(2, '0')}</span>{item.label}</a>
+        <li style="--i:1" class="mm-acc">
+          <div class="mm-row">
+            <a href={u(sound.href)} class:list={[soundActive && 'is-active']}><span class="mm-num">01</span>Sound</a>
+            <button class="mm-toggle" aria-expanded="false" aria-controls="mm-sub-sound" aria-label="Show more services">
+              <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+          <div id="mm-sub-sound" class="mm-drop"><div>
+            <ul>
+              {subs.map((s) => <li><a href={u(svcHref(s.slug))}>{s.title}</a></li>)}
+            </ul>
+          </div></div>
+        </li>
+        {rest.map((item, i) => (
+          <li style={`--i:${i + 2}`}>
+            <a href={u(item.href)} class:list={[isActive(item.href) && 'is-active']}><span class="mm-num">{String(i + 2).padStart(2, '0')}</span>{item.label}</a>
           </li>
         ))}
       </ol>
     </nav>
 
-    <div class="mm-actions" style={`--i:${services.length + pages.length + 1}`}>
+    <div class="mm-actions" style={`--i:${nav.length + 1}`}>
       <a href={`tel:${site.phone.tel}`} class="btn btn-secondary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         Call
@@ -102,7 +103,7 @@ const isSvcActive = (slug: string) => path.startsWith(u(svcHref(slug)));
       <a href={u('/contact/')} class="btn btn-primary col-span-2">Get a Quote</a>
     </div>
 
-    <div class="mm-foot" style={`--i:${services.length + pages.length + 2}`}>
+    <div class="mm-foot" style={`--i:${nav.length + 2}`}>
       <SocialIcons />
       <p class="spec mt-4">{site.phone.display} · {site.landline.display}</p>
     </div>
@@ -158,7 +159,7 @@ const isSvcActive = (slug: string) => path.startsWith(u(svcHref(slug)));
   .mm-drop { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-stage); }
   .mm-drop > div { overflow: hidden; }
   .mm-acc.is-open .mm-drop { grid-template-rows: 1fr; }
-  .mm-drop ul { list-style: none; margin: 0; padding: 0 0 6px 34px; }
+  .mm-drop ul { list-style: none; margin: 0; padding: 0 0 14px 34px; }
   .mm-drop li { border: 0; }
   .mm-drop li a { display: block; padding: 7px 0; font-size: 15px; color: #ECEDF0; }
   .mm-drop li a::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--color-signal); margin-right: 10px; transform: translateY(-2px); }
@@ -168,16 +169,17 @@ const isSvcActive = (slug: string) => path.startsWith(u(svcHref(slug)));
   .dd { position: relative; }
   .dd-btn { width: 22px; height: 28px; display: grid; place-items: center; color: inherit; opacity: .75; transition: transform .3s var(--ease-stage), opacity .2s; }
   .dd:hover .dd-btn, .dd.is-open .dd-btn { opacity: 1; transform: rotate(180deg); }
-  .dd-panel { position: absolute; top: calc(100% + 10px); left: -18px; width: 300px; padding: 20px 22px 18px; background: #121418; border: 1px solid rgba(255,255,255,.12); border-top: 2px solid var(--color-signal);
+  .dd-panel { position: absolute; top: calc(100% + 10px); left: -18px; width: 280px; padding: 8px 22px; background: #121418; border: 1px solid rgba(255,255,255,.12); border-top: 2px solid var(--color-signal);
     box-shadow: 0 24px 48px -12px rgba(0,0,0,.6); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .3s var(--ease-stage), visibility 0s linear .3s; white-space: normal; z-index: 60; }
   .dd-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover bridge */
   .dd:hover .dd-panel, .dd:focus-within .dd-panel, .dd.is-open .dd-panel { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .3s var(--ease-stage), visibility 0s; }
-  .dd-title { font-family: var(--font-display); font-size: 24px; letter-spacing: .03em; text-transform: uppercase; color: #fff; line-height: 1; margin-bottom: 12px; }
-  .dd-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 2px; }
-  .dd-list a { display: flex; align-items: baseline; padding: 5px 0; font-size: 14px; color: #C9CBD1; transition: color .2s, transform .25s var(--ease-stage); }
-  .dd-list a::before { content: ""; flex: none; width: 5px; height: 5px; background: var(--color-signal); margin-right: 10px; transform: translateY(-2px); }
-  .dd-list a:hover { color: #fff; transform: translateX(3px); }
-  .dd-more { display: inline-block; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); width: 100%; font-family: var(--font-spec); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-signal); }
+  .dd-svc { list-style: none; margin: 0; padding: 0; }
+  .dd-svc li + li { border-top: 1px solid rgba(255,255,255,.1); }
+  .dd-svc a { display: block; padding: 12px 0; transition: transform .25s var(--ease-stage); }
+  .dd-svc a:hover { transform: translateX(4px); }
+  .dd-svc .spec { display: block; font-size: 10px; margin-bottom: 4px; }
+  .dd-svc-title { display: block; font-family: var(--font-display); font-size: 22px; letter-spacing: .03em; text-transform: uppercase; color: #fff; line-height: 1; }
+  .dd-svc a:hover .dd-svc-title, .dd-svc a.is-active .dd-svc-title { color: var(--color-signal); }
 
   .mm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
   .mm-actions .btn { padding: 14px 12px; font-size: 13px; }

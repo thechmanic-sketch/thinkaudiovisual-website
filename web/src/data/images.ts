@@ -20,7 +20,7 @@ export const img = {
 };
 
 // Real event photos (upscaled) — fine to use in heroes too.
-import realBeams from '../assets/images/work/lighting--gala-light-beams.jpg';
+import realBeams from '../assets/images/work/lighting--moving-head-beams.jpg';
 import realStage from '../assets/images/work/staging--blue-drape-stage-and-podium.jpg';
 import realGala from '../assets/images/work/conference--gala-dinner-dual-screens.jpg';
 import realRunway from '../assets/images/work/live--fashion-show-runway.jpg';
@@ -59,7 +59,7 @@ export const heroSlides: Record<string, S[]> = {
   ],
   about: [
     { src: realStage, alt: 'Stage with podium and blue drapes set up by Think AV' },
-    { src: soundFoh, alt: 'Sound engineer mixing a live event' },
+    { src: djBooth, alt: 'DJ mixing on a pair of CDJ-3000X digital players at an event' },
     { src: realMics, alt: 'Conference delegate microphones installed by Think AV' },
   ],
   work: [
