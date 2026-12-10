@@ -44,7 +44,7 @@ export const services = [
     title: 'Sound & PA Hire',
     spec: '01 / SOUND',
     blurb: 'PA systems, line arrays, subs, wireless mics and DJ setups, with an engineer on the desk.',
-    items: ['PA systems & line arrays', 'Subwoofers', 'Wireless & conference microphones', 'Digital mixing consoles', 'Live performance & backline', 'DJ setups', 'Audio recording'],
+    items: ['PA systems & line arrays', 'Subwoofers', 'Wireless & conference microphones', 'Allen & Heath Avantis digital consoles', 'Live performance & backline', 'DJ setups with CDJ-3000X players', 'Audio recording'],
   },
   {
     slug: 'projector-screen-hire-durban',

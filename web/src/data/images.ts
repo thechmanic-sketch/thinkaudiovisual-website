@@ -11,11 +11,12 @@ import ctaBg from '../assets/images/generated/2.9-cta-bg.jpg';
 import soundHero from '../assets/images/generated/3.1-sound-hero-line-array.jpg';
 import soundKit from '../assets/images/generated/3.2-sound-hire-kit.jpg';
 import soundFoh from '../assets/images/generated/3.3-sound-engineer-foh.jpg';
+import djBooth from '../assets/images/generated/3.4-dj-cdj.jpg';
 import heroEnd from '../assets/images/hero/hero-end-3.jpg';
 
 export const img = {
   sound, avScreens, staging, lighting, conferences, weddings, churches, live, ctaBg,
-  soundHero, soundKit, soundFoh, heroEnd,
+  soundHero, soundKit, soundFoh, djBooth, heroEnd,
 };
 
 // Real event photos (upscaled) — fine to use in heroes too.
@@ -37,7 +38,8 @@ export const heroSlides: Record<string, S[]> = {
   sound: [
     { src: soundHero, alt: 'Outdoor stage at dusk on the KZN coast with flown line-array speakers and subwoofers' },
     { src: soundFoh, alt: 'Sound engineer at a digital mixing console during a live event' },
-    { src: sound, alt: 'Professional mixing console in a flight case' },
+    { src: sound, alt: 'Allen & Heath Avantis digital mixing console in a flight case' },
+    { src: djBooth, alt: 'DJ mixing on a pair of CDJ-3000X digital players at an event' },
     { src: realDrums, alt: 'Drum kit and microphones on stage at a Think AV live event' },
   ],
   'projector-screen-hire-durban': [
@@ -66,13 +68,13 @@ export const heroSlides: Record<string, S[]> = {
     { src: realGala, alt: 'Gala dinner with dual screens' },
   ],
   contact: [
-    { src: soundKit, alt: 'Sound hire kit with PA speakers, subwoofers, mixer and microphones' },
+    { src: soundKit, alt: 'Sound hire kit with PA speakers, subwoofers, Avantis Solo digital mixer and microphones' },
     { src: ctaBg, alt: '' },
   ],
 };
 
 export const serviceImage: Record<string, { src: typeof sound; alt: string }> = {
-  'sound-hire-durban': { src: sound, alt: 'Professional mixing console in a flight case with line-array speakers and green lasers behind' },
+  'sound-hire-durban': { src: sound, alt: 'Allen & Heath Avantis digital mixing console in a flight case with line-array speakers and green lasers behind' },
   'projector-screen-hire-durban': { src: avScreens, alt: 'Conference hall with two large projection screens and blue and green uplighting' },
   'stage-hire-durban': { src: staging, alt: 'Low black event stage with podium, white flowers and blue drapes' },
   'event-lighting-hire-durban': { src: lighting, alt: 'Fan of white and blue moving-head light beams over cocktail tables' },
