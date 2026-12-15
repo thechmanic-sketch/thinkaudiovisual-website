@@ -26,6 +26,11 @@ import realGala from '../assets/images/work/conference--gala-dinner-dual-screens
 import realRunway from '../assets/images/work/live--fashion-show-runway.jpg';
 import realDrums from '../assets/images/work/live--drum-kit-on-stage.jpg';
 import realMics from '../assets/images/work/conference--delegate-microphones.jpg';
+import realQu from '../assets/images/work/sound--qu-console-and-wireless-mics.jpg';
+import realSpeakers from '../assets/images/work/sound--speakers-at-wedding-venue.jpg';
+import realAwards from '../assets/images/work/sound--soundcraft-desk-at-awards-dinner.jpg';
+import realOutdoorStage from '../assets/images/work/staging--outdoor-stage-by-the-harbour.jpg';
+import realVenue from '../assets/images/work/wedding--venue-hall-with-chandeliers.jpg';
 
 type S = { src: typeof sound; alt: string };
 export const heroSlides: Record<string, S[]> = {
@@ -41,16 +46,19 @@ export const heroSlides: Record<string, S[]> = {
     { src: sound, alt: 'Allen & Heath Avantis digital mixing console in a flight case' },
     { src: djBooth, alt: 'DJ mixing on a pair of CDJ-3000X digital players at an event' },
     { src: realDrums, alt: 'Drum kit and microphones on stage at a Think AV live event' },
+    { src: realQu, alt: 'Allen & Heath Qu digital console and wireless microphones set up at a Think AV wedding' },
   ],
   'projector-screen-hire-durban': [
     { src: avScreens, alt: 'Conference hall with two large projection screens and blue and green uplighting' },
     { src: conferences, alt: 'Conference hall with three large screens and a speaker at a lectern' },
     { src: realGala, alt: 'Gala dinner with two presentation screens set up by Think AV' },
+    { src: realAwards, alt: 'Awards dinner with two presentation screens, seen from the Think AV sound desk' },
   ],
   'stage-hire-durban': [
     { src: staging, alt: 'Low black event stage with podium, white flowers and blue drapes' },
     { src: realStage, alt: 'Blue-draped stage and podium at a Think AV event' },
     { src: realRunway, alt: 'Fashion show runway stage built by Think AV' },
+    { src: realOutdoorStage, alt: 'Outdoor stage with steps built by Think AV by the Durban harbour' },
   ],
   'event-lighting-hire-durban': [
     { src: lighting, alt: 'Fan of white and blue moving-head light beams over cocktail tables' },
@@ -66,6 +74,7 @@ export const heroSlides: Record<string, S[]> = {
     { src: realBeams, alt: 'Light beams at a gala event' },
     { src: realRunway, alt: 'Fashion show runway' },
     { src: realGala, alt: 'Gala dinner with dual screens' },
+    { src: realVenue, alt: 'Wedding venue hall with chandeliers and speakers set up by Think AV' },
   ],
   contact: [
     { src: soundKit, alt: 'Sound hire kit with PA speakers, subwoofers, Avantis Solo digital mixer and microphones' },
@@ -81,4 +90,4 @@ export const serviceImage: Record<string, { src: typeof sound; alt: string }> = 
 };
 
 // Real photos by name, for page sections
-export const real = { beams: realBeams, stage: realStage, gala: realGala, runway: realRunway, drums: realDrums, mics: realMics };
+export const real = { beams: realBeams, stage: realStage, gala: realGala, runway: realRunway, drums: realDrums, mics: realMics, qu: realQu, speakers: realSpeakers, awards: realAwards, outdoorStage: realOutdoorStage, venue: realVenue };
