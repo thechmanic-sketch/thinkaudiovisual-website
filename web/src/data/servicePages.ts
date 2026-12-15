@@ -55,7 +55,7 @@ export const servicePages: Record<string, ServicePage> = {
     includedHeading: 'Staging built for your venue',
     includedLead: 'Every booking includes delivery, a stage built to fit your venue, safe access steps, a level check before your event and strike at the end.',
     footnote: 'Make it shine: pair your stage with our event lighting',
-    side: { src: real.stage, alt: 'Blue-draped stage with podium set up by Think Audio Visual' },
+    side: { src: real.outdoorStage, alt: 'Outdoor stage with steps built by Think AV by the Durban harbour' },
     packagesHeading: 'Staging packages',
     packages: [
       { name: 'Speech & Podium', spec: 'Ceremonies & AGMs', items: ['Podium / lectern', 'Podium raising', 'Safe access steps', 'Add a mic from our sound hire'] },

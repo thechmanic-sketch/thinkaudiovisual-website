@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import PageHero from '../components/PageHero.astro';
 import { heroSlides } from '../data/images';
+import { u } from '../utils/url';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/work/*.{jpg,jpeg,png,webp}', { eager: true });
 const photos = Object.entries(files)
@@ -24,6 +25,19 @@ const categories = ['all', ...new Set(photos.map((p) => p.category))];
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Our Work', href: '/our-work/' }]}
 >
   <PageHero eyebrow="Our work · Real events" title="Setups we're proud of" lead="Every photo here is from a real Think AV event." slides={heroSlides.work} cta={false} />
+
+  <section class="pb-16">
+    <div class="container-stage grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-end">
+      <video class="w-full h-auto border border-cable bg-stage reveal" controls preload="none" playsinline poster={u('/video/wedding-venue-setup-walkthrough-poster.jpg')} aria-label="Walkthrough of a wedding venue set up by Think Audio Visual">
+        <source src={u('/video/wedding-venue-setup-walkthrough.mp4')} type="video/mp4" />
+      </video>
+      <div class="reveal">
+        <p class="spec mb-3">Video · Wedding setup</p>
+        <h2 class="h2 mb-4">Walk through a full wedding setup</h2>
+        <p class="text-haze">Speakers, DJ decks and a digital console, all ready before the guests arrive.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="pb-10">
     <div class="container-stage">

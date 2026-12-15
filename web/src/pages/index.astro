@@ -6,11 +6,11 @@ import HeroFlyby from '../components/HeroFlyby.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import { services } from '../data/site';
-import { img, serviceImage } from '../data/images';
+import { img, serviceImage, real } from '../data/images';
 
 const events = [
   { title: 'Conferences & Meetings', spec: 'Corporate', image: img.conferences, alt: 'Packed conference hall facing a stage with three large screens' },
-  { title: 'Weddings & Parties', spec: 'Celebrations', image: img.weddings, alt: 'Wedding reception with draped walls, candles, flowers and a DJ booth' },
+  { title: 'Weddings & Parties', spec: 'Celebrations', image: real.venue, alt: 'Wedding venue hall with chandeliers, white tables and speakers set up by Think AV' },
   { title: 'Churches & Worship', spec: 'Faith', image: img.churches, alt: 'Church worship band on stage with line-array speakers and raised hands' },
   { title: 'Live Events & Shows', spec: 'Entertainment', image: img.live, alt: 'Drum kit and microphones on a dark stage under violet light' },
 ];
