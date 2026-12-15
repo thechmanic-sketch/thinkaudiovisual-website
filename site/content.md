@@ -260,7 +260,7 @@ For More information/Quote Our contact details are listed below, or just fillin 
 
 #### Our Contacts
 
-78 Carnforth Avenue, Bonela, Durban, 4091 Cell phone: +27 83 418 0085 Telephone: +27 31 8111 311 Email: admin@thinkaudiovisual.co.za
+Cell phone: +27 83 418 0085 Telephone: +27 31 8111 311 Email: admin@thinkaudiovisual.co.za
 
 #### Contact Form
 Your Name: Your Email:

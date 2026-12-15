@@ -156,7 +156,7 @@ Image codes refer to the files in `site/images/`. ⬆ = upscale this file · ✨
 ### 13. Contact / Get a Quote `/contact/`
 - Quote form: Name · Phone · Email · Event type (dropdown) · Event date · Venue/area · Guest count · Services needed (checkboxes) · Message · POPIA consent tick
 - Form handling: Netlify Forms / Formspree / Web3Forms (free tiers), sending to admin@thinkaudiovisual.co.za
-- Contact block: 78 Carnforth Avenue, Bonela, Durban, 4091 · Cell +27 83 418 0085 · Tel +27 31 8111 311 · email · WhatsApp
+- Contact block (no street address, client request): Cell +27 83 418 0085 · Tel +27 31 8111 311 · email · WhatsApp
 - Embedded Google Map
 - Business hours (**confirm**)
 - Replace the old world map `page1-img10` with the real Google Map
@@ -198,7 +198,7 @@ Check search volumes in Google Keyword Planner or Ubersuggest before finalising.
 | Lighting | Event Lighting & Uplighting Hire Durban \| Think AV | Stage lights, uplighting, décor and disco lights to transform your event in Durban. See our work and request a quote. |
 | Our Work | Our Work: Event AV Setups in Durban \| Think Audio Visual | Photos of our conference, wedding, church and live-event setups across Durban and KZN. |
 | About | About Think Audio Visual: Durban AV Company Since 20XX | Led by director T. Masango, Think AV has 10+ years' experience delivering reliable sound, AV, staging and lighting. |
-| Contact | Get a Quote \| Think Audio Visual Durban | Call +27 83 418 0085, WhatsApp us, or send your event details for a fast quote. Based in Bonela, Durban. |
+| Contact | Get a Quote \| Think Audio Visual Durban | Call +27 83 418 0085, WhatsApp us, or send your event details for a fast quote. Serving Durban, KZN and beyond. |
 
 ### 6.4 Structured data (JSON-LD in the layout)
 - `LocalBusiness` (name, logo, address, geo, phone, email, opening hours, `areaServed`: Durban, KZN, `sameAs`: social links)
