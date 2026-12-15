@@ -144,6 +144,32 @@ const values = [
     </div>
   </section>
 
+  <!-- Real setup video: muted preview loop, full walkthrough in a dialog -->
+  <section class="force-dark relative h-[70vh] min-h-[420px] overflow-hidden" aria-label="Video of a real Think AV wedding setup">
+    <video id="setup-preview" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="none" poster={u('/video/wedding-venue-setup-walkthrough-poster.jpg')} aria-hidden="true">
+      <source src={u('/video/wedding-setup-preview.webm')} type="video/webm" />
+      <source src={u('/video/wedding-setup-preview.mp4')} type="video/mp4" />
+    </video>
+    <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(8,9,10,.82) 0%,rgba(8,9,10,.55) 40%,rgba(8,9,10,.1) 75%)"></div>
+    <div class="hero-fade-top" style="background:linear-gradient(0deg,transparent,var(--page-bg))"></div>
+    <div class="hero-fade"></div>
+    <div class="container-stage relative h-full flex flex-col justify-center items-start" data-stagger="140">
+      <p class="spec !text-signal-ink reveal">Real event · Wedding setup</p>
+      <p class="display-xl max-w-[14ch] mt-4">
+        <span class="line-mask"><span>See a real</span></span>
+        <span class="line-mask"><span>setup.</span></span>
+      </p>
+      <button type="button" id="setup-play" class="btn btn-primary mt-8 reveal">▶ Watch the walkthrough (1:47)</button>
+    </div>
+  </section>
+
+  <dialog id="setup-dialog" class="m-auto bg-transparent backdrop:bg-stage/95 w-[min(95vw,1100px)] p-0">
+    <video id="setup-full" class="w-full h-auto" controls playsinline preload="none" poster={u('/video/wedding-venue-setup-walkthrough-poster.jpg')}>
+      <source src={u('/video/wedding-venue-setup-walkthrough.mp4')} type="video/mp4" />
+    </video>
+    <button type="button" class="absolute top-2 right-2 btn btn-secondary !p-3" id="setup-close" aria-label="Close video">✕</button>
+  </dialog>
+
   <div class="container-stage"><div class="beam-line"></div></div>
 
   <!-- Why us -->
@@ -174,3 +200,28 @@ const values = [
 
   <QuoteCta />
 </BaseLayout>
+
+<script>
+  const preview = document.getElementById('setup-preview') as HTMLVideoElement | null;
+  const dlg = document.getElementById('setup-dialog') as HTMLDialogElement | null;
+  const full = document.getElementById('setup-full') as HTMLVideoElement | null;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Play the silent loop only while it is on screen (and never for reduced-motion users).
+  if (preview && !calm && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { if (preview.preload === 'none') preview.preload = 'auto'; preview.play().catch(() => {}); }
+        else preview.pause();
+      }
+    }, { threshold: 0.25 }).observe(preview);
+  }
+  document.getElementById('setup-play')?.addEventListener('click', () => {
+    preview?.pause();
+    dlg?.showModal();
+    full?.play().catch(() => {});
+  });
+  const close = () => { full?.pause(); dlg?.close(); };
+  document.getElementById('setup-close')?.addEventListener('click', close);
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg?.addEventListener('close', () => full?.pause());
+</script>
