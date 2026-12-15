@@ -28,7 +28,7 @@ import { whatsappHref } from '../data/site';
       muted
       playsinline
       preload="auto"
-      poster={u('/flyby/f001.webp')}
+      poster={u('/flyby/f001.webp') + '?v=2'}
     ></video>
     <!-- Phones: exact copy of the video's last frame; the 20 s zoom runs on this still (smooth on phones) -->
     <img id="flyby-hold" alt="" aria-hidden="true" decoding="async" />
@@ -213,7 +213,7 @@ import { whatsappHref } from '../data/site';
     const loadOne = (i: number) => new Promise<void>((done) => {
       const img = new Image();
       img.decoding = 'async';
-      img.src = `${BASE}/flyby/f${String(i + 1).padStart(3, '0')}.webp`;
+      img.src = `${BASE}/flyby/f${String(i + 1).padStart(3, '0')}.webp?v=2`;
       const finish = () => { loaded++; bar.style.transform = `scaleX(${loaded / COUNT})`; done(); };
       // Use the frame as soon as it has loaded; decode() is only a hint (it can stall in background tabs)
       img.onload = () => { img.decode?.().catch(() => {}); frames[i] = img; drawn = -1; requestRender(); finish(); };
@@ -291,11 +291,11 @@ import { whatsappHref } from '../data/site';
 
       if (!desktop) {
         // Phones: play once → hold last frame 20 s (slow zoom on a still copy) → replay
-        video.innerHTML = `<source src="${V}/hero-flyby-mobile.webm" type="video/webm"><source src="${V}/hero-flyby-mobile.mp4" type="video/mp4">`;
-        video.poster = `${V}/hero-flyby-mobile-poster.jpg`;
+        video.innerHTML = `<source src="${V}/hero-flyby-mobile.webm?v=2" type="video/webm"><source src="${V}/hero-flyby-mobile.mp4?v=2" type="video/mp4">`;
+        video.poster = `${V}/hero-flyby-mobile-poster.jpg?v=2`;
         video.loop = false;
-        holdImg.src = `${V}/hero-flyby-end.webp`;
-        holdImg.onerror = () => { holdImg.onerror = null; holdImg.src = `${V}/hero-flyby-end.jpg`; };
+        holdImg.src = `${V}/hero-flyby-end.webp?v=2`;
+        holdImg.onerror = () => { holdImg.onerror = null; holdImg.src = `${V}/hero-flyby-end.jpg?v=2`; };
         video.addEventListener('ended', () => {
           holding = true; sync();
           clearTimeout(holdTimer);
@@ -311,8 +311,8 @@ import { whatsappHref } from '../data/site';
         });
       } else {
         // Desktop with motion off: seamless crossfaded loop (starts paused)
-        video.innerHTML = `<source src="${V}/hero-flyby-loop.webm" type="video/webm"><source src="${V}/hero-flyby-loop.mp4" type="video/mp4">`;
-        video.poster = `${V}/hero-flyby-loop-poster.jpg`;
+        video.innerHTML = `<source src="${V}/hero-flyby-loop.webm?v=2" type="video/webm"><source src="${V}/hero-flyby-loop.mp4?v=2" type="video/mp4">`;
+        video.poster = `${V}/hero-flyby-loop-poster.jpg?v=2`;
         video.loop = true;
       }
       video.load();
